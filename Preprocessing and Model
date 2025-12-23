@@ -1,0 +1,179 @@
+import pandas as pd
+import zipfile
+import os
+from sklearn.model_selection import train_test_split
+from collections import Counter
+import numpy as np
+import torch
+
+# 1. Load labeled dataset
+labeled_df = pd.read_csv('/content/SC_4label.csv')
+
+# 2. Load unlabeled dataset from zip
+unlabeled_dir = '/content/smartbugs-wild-master'
+if not os.path.exists(unlabeled_dir):
+    with zipfile.ZipFile('/content/smartbugs-wild-master.zip', 'r') as zip_ref:
+        zip_ref.extractall('/content/')
+
+unlabeled_data = []
+for root, dirs, files in os.walk(unlabeled_dir):
+    for file in files:
+        if file.endswith('.sol'):
+            file_path = os.path.join(root, file)
+            try:
+                with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                    code = f.read()
+                    unlabeled_data.append({'code': code})
+            except Exception as e:
+                print(f"Error reading file {file_path}: {e}")
+
+
+unlabeled_df = pd.DataFrame(unlabeled_data)
+
+# 7. Map original string labels to numerical indices
+unique_labels = labeled_df['label'].unique()
+label_to_index = {label: i for i, label in enumerate(unique_labels)}
+labeled_df['label_encoded'] = labeled_df['label'].map(label_to_index)
+
+# 3. Split the labeled DataFrame
+train_df, test_df = train_test_split(labeled_df, test_size=0.2, random_state=42, stratify=labeled_df['label'])
+val_df, test_df = train_test_split(test_df, test_size=0.5, random_state=42, stratify=test_df['label'])
+
+print(f"Labeled data split: Train={len(train_df)}, Validation={len(val_df)}, Test={len(test_df)}")
+print(f"Unlabeled data size: {len(unlabeled_df)}")
+
+# 4. Simple Tokenization and Vocabulary Creation
+def simple_tokenizer(code):
+    return code.split()
+
+all_labeled_tokens = [token for code in train_df['code'] for token in simple_tokenizer(code)]
+unlabeled_tokens = [token for code in unlabeled_df['code'] for token in simple_tokenizer(code)]
+
+# Combine labeled and unlabeled tokens for vocabulary
+all_tokens = all_labeled_tokens + unlabeled_tokens
+
+# Build vocabulary from most frequent tokens
+vocab_size = 10000 # Define vocabulary size
+token_counts = Counter(all_tokens)
+most_common_tokens = token_counts.most_common(vocab_size - 1) # -1 for UNK token
+vocabulary = {token: i + 1 for i, (token, count) in enumerate(most_common_tokens)} # 0 is reserved for padding
+vocabulary['[UNK]'] = 0 # Add unknown token
+
+def tokens_to_ids(tokens, vocab, max_len):
+    ids = [vocab.get(token, vocab['[UNK]']) for token in tokens]
+    # 5. Pad or truncate sequences
+    if len(ids) < max_len:
+        ids.extend([0] * (max_len - len(ids)))
+    else:
+        ids = ids[:max_len]
+    return ids
+
+max_sequence_length = 512 # Define maximum sequence length
+
+# Apply tokenization and padding to labeled splits
+train_input_ids = train_df['code'].apply(lambda x: tokens_to_ids(simple_tokenizer(x), vocabulary, max_sequence_length))
+val_input_ids = val_df['code'].apply(lambda x: tokens_to_ids(simple_tokenizer(x), vocabulary, max_sequence_length))
+test_input_ids = test_df['code'].apply(lambda x: tokens_to_ids(simple_tokenizer(x), vocabulary, max_sequence_length))
+
+# Apply tokenization and padding to unlabeled data
+unlabeled_input_ids = unlabeled_df['code'].apply(lambda x: tokens_to_ids(simple_tokenizer(x), vocabulary, max_sequence_length))
+
+
+# 6. Convert to PyTorch tensors
+train_input_ids_tensor = torch.tensor(train_input_ids.tolist(), dtype=torch.long)
+val_input_ids_tensor = torch.tensor(val_input_ids.tolist(), dtype=torch.long)
+test_input_ids_tensor = torch.tensor(test_input_ids.tolist(), dtype=torch.long)
+unlabeled_input_ids_tensor = torch.tensor(unlabeled_input_ids.tolist(), dtype=torch.long)
+
+train_labels_tensor = torch.tensor(train_df['label_encoded'].tolist(), dtype=torch.long)
+val_labels_tensor = torch.tensor(val_df['label_encoded'].tolist(), dtype=torch.long)
+test_labels_tensor = torch.tensor(test_df['label_encoded'].tolist(), dtype=torch.long)
+
+
+# Store processed data
+processed_train_data = (train_input_ids_tensor, train_labels_tensor)
+processed_val_data = (val_input_ids_tensor, val_labels_tensor)
+processed_test_data = (test_input_ids_tensor, test_labels_tensor)
+processed_unlabeled_data = unlabeled_input_ids_tensor
+
+print("\nProcessed data shapes:")
+print(f"Train input IDs shape: {processed_train_data[0].shape}")
+print(f"Train labels shape: {processed_train_data[1].shape}")
+print(f"Validation input IDs shape: {processed_val_data[0].shape}")
+print(f"Validation labels shape: {processed_val_data[1].shape}")
+print(f"Test input IDs shape: {processed_test_data[0].shape}")
+print(f"Test labels shape: {processed_test_data[1].shape}")
+print(f"Unlabeled input IDs shape: {processed_unlabeled_data.shape}")
+print(f"Vocabulary size: {len(vocabulary)}")
+print(f"Number of classes: {len(unique_labels)}")
+
+
+
+#Moels
+
+import torch.nn as nn
+import torch.nn.functional as F
+
+class LightweightHybridModel(nn.Module):
+    def __init__(self, vocab_size, num_classes, embedding_dim=128, num_filters=128, kernel_sizes=[3, 4, 5], hidden_dim=256, dropout_prob=0.5):
+        super(LightweightHybridModel, self).__init__()
+
+        # 1. Embedding layer
+        self.embedding = nn.Embedding(vocab_size, embedding_dim, padding_idx=0)
+
+        # 2. Convolutional layers
+        self.convs = nn.ModuleList([
+            nn.Conv1d(in_channels=embedding_dim, out_channels=num_filters, kernel_size=k)
+            for k in kernel_sizes
+        ])
+
+        # 3. Pooling layers (AdaptiveMaxPool1d to handle variable input lengths after conv)
+        # The output size after convolution depends on input length, but AdaptiveMaxPool1d
+        # allows us to get a fixed-size output regardless of input size.
+        # We'll apply global max pooling after each convolutional layer.
+
+        # 4. Flattening/Combining step and Dense layers
+        # The total number of features after pooling from all conv layers
+        total_pooled_features = num_filters * len(kernel_sizes)
+        self.fc1 = nn.Linear(total_pooled_features, hidden_dim)
+        self.dropout = nn.Dropout(dropout_prob)
+        self.fc2 = nn.Linear(hidden_dim, num_classes) # Final classification layer
+
+    def forward(self, input_ids):
+        # Input: (batch_size, sequence_length) - token IDs
+        embedded = self.embedding(input_ids) # Output: (batch_size, sequence_length, embedding_dim)
+
+        # Permute to (batch_size, embedding_dim, sequence_length) for Conv1d
+        embedded = embedded.permute(0, 2, 1)
+
+        # Apply convolutions and pooling
+        pooled_outputs = []
+        for i, conv in enumerate(self.convs):
+            conv_out = F.relu(conv(embedded)) # Output: (batch_size, num_filters, sequence_length - kernel_size + 1)
+            # Apply global max pooling over the sequence dimension
+            pooled = F.max_pool1d(conv_out, conv_out.size(2)).squeeze(2) # Output: (batch_size, num_filters)
+            pooled_outputs.append(pooled)
+
+        # Concatenate pooled outputs from all convolutional layers
+        combined_pooled = torch.cat(pooled_outputs, dim=1) # Output: (batch_size, num_filters * len(kernel_sizes))
+
+        # Apply dense layers
+        hidden = self.fc1(combined_pooled)
+        hidden = F.relu(hidden)
+        hidden = self.dropout(hidden)
+        logits = self.fc2(hidden) # Output: (batch_size, num_classes) - raw logits
+
+        return logits
+
+# 5. Instantiate the defined lightweight model
+num_classes = len(label_to_index) # Get number of classes from previous step
+lightweight_model = LightweightHybridModel(vocab_size=vocab_size, num_classes=num_classes)
+
+# 6. Move the model to the appropriate device
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+lightweight_model.to(device)
+
+# 7. Print the model architecture
+print("Lightweight Hybrid Model Architecture:")
+print(lightweight_model)
+print(f"\nModel moved to: {device}")
