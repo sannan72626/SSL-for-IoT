@@ -1,0 +1,8 @@
+data/*.csv
+data/*.zip
+data/*.pkl
+data/enc_*
+solc/
+ledger/bin/
+ledger/netdata/
+__pycache__/

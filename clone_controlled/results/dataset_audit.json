@@ -1,0 +1,78 @@
+{
+ "labeled": 2217,
+ "class_counts": {
+  "RE": 1218,
+  "DE": 97,
+  "OF": 590,
+  "TP": 312
+ },
+ "exact_unique": 1871,
+ "normalized_unique": 1823,
+ "identifier_abstracted_unique": 1776,
+ "truncated_at_512_ws": 0.6779431664411367,
+ "truncated_at_512_lex": 0.87595850248083,
+ "unlabeled": 47398,
+ "unlabeled_normalized_unique": 46953,
+ "unlabeled_abstracted_unique": 44587,
+ "labeled_in_unlabeled_normalized": 1739,
+ "labeled_in_unlabeled_abstracted": 1752,
+ "clusters_J0.7": {
+  "n": 770,
+  "largest": 418,
+  "mixed_label_clusters": 4,
+  "rows_in_mixed": 501,
+  "per_class": {
+   "RE": 312,
+   "DE": 65,
+   "OF": 236,
+   "TP": 163
+  }
+ },
+ "clusters_J0.8": {
+  "n": 906,
+  "largest": 373,
+  "mixed_label_clusters": 0,
+  "rows_in_mixed": 0,
+  "per_class": {
+   "RE": 364,
+   "DE": 68,
+   "OF": 300,
+   "TP": 174
+  }
+ },
+ "clusters_J0.9": {
+  "n": 1238,
+  "largest": 105,
+  "mixed_label_clusters": 0,
+  "rows_in_mixed": 0,
+  "per_class": {
+   "RE": 597,
+   "DE": 69,
+   "OF": 373,
+   "TP": 199
+  }
+ },
+ "original_split": {
+  "sizes": [
+   1773,
+   222,
+   222
+  ],
+  "test_support": {
+   "RE": 122,
+   "DE": 10,
+   "OF": 59,
+   "TP": 31
+  },
+  "test_normalized_copy_in_train": 0.14864864864864866,
+  "test_abstracted_copy_in_train": 0.1891891891891892,
+  "test_J>=0.7_in_train": 0.7162162162162162,
+  "test_J>=0.8_in_train": 0.6261261261261262,
+  "test_J>=0.9_in_train": 0.4954954954954955
+ },
+ "cross_corpus": {
+  "unlabeled_J>=0.8_to_labeled": 11467,
+  "labeled_J>=0.8_to_unlabeled": 2064,
+  "clean_pool": 35931
+ }
+}

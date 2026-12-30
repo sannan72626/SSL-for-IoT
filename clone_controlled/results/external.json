@@ -1,0 +1,124 @@
+{
+ "n": {
+  "RE": 31,
+  "OF": 15,
+  "TP": 5,
+  "unchecked": 52
+ },
+ "compiled": 142,
+ "labeled_removed_as_clones": 25,
+ "curated_with_clone": 42,
+ "models": {
+  "Keyword rule": {
+   "recall_RE": [
+    1.0,
+    0.0
+   ],
+   "recall_OF": [
+    0.933,
+    0.0
+   ],
+   "recall_TP": [
+    1.0,
+    0.0
+   ],
+   "unchecked_call_predicted_RE": [
+    0.885,
+    0.0
+   ]
+  },
+  "Slither": {
+   "recall_RE": [
+    1.0,
+    0.0
+   ],
+   "recall_OF": [
+    0.0,
+    0.0
+   ],
+   "recall_TP": [
+    1.0,
+    0.0
+   ],
+   "unchecked_call_predicted_RE": [
+    0.25,
+    0.0
+   ]
+  },
+  "cnn": {
+   "recall_RE": [
+    0.946,
+    0.015
+   ],
+   "recall_OF": [
+    0.311,
+    0.063
+   ],
+   "recall_TP": [
+    0.8,
+    0.0
+   ],
+   "unchecked_call_predicted_RE": [
+    0.801,
+    0.048
+   ]
+  },
+  "gnn": {
+   "recall_RE": [
+    0.957,
+    0.015
+   ],
+   "recall_OF": [
+    1.0,
+    0.0
+   ],
+   "recall_TP": [
+    0.867,
+    0.094
+   ],
+   "unchecked_call_predicted_RE": [
+    0.865,
+    0.016
+   ]
+  },
+  "hyb": {
+   "recall_RE": [
+    0.968,
+    0.0
+   ],
+   "recall_OF": [
+    0.667,
+    0.163
+   ],
+   "recall_TP": [
+    0.933,
+    0.094
+   ],
+   "unchecked_call_predicted_RE": [
+    0.808,
+    0.0
+   ]
+  }
+ },
+ "inference": {
+  "cnn": {
+   "gpu_ms": 1.7524496652185917,
+   "params": 1576708,
+   "cpu_ms": 1.6396499704569578
+  },
+  "gnn": {
+   "gpu_ms": 3.843350103124976,
+   "params": 62084,
+   "cpu_ms": 0.788549892604351
+  },
+  "hyb": {
+   "gpu_ms": 4.67855017632246,
+   "params": 1637508,
+   "cpu_ms": 2.361650113016367
+  }
+ },
+ "cfg_seconds": {
+  "median": 0.293298602104187,
+  "p95": 1.7971843600273116
+ }
+}
