@@ -19,3 +19,10 @@ Code, clone clusters, fold assignments, out-of-fold predictions, and measurement
 7. `analyze.py`
 
 **Files:** `data/meta.npz` holds labels `y` and clone-cluster ids (`g7`, `g8`, `g9` for Jaccard 0.7, 0.8, 0.9) in CSV row order. `data/overlap.npz` holds the similarity of each SmartBugs-Wild contract to its closest labeled contract. `results/oof/<protocol>_<seed>_<model>.npy` holds class probabilities (RE, DE, OF, TP); `*_fold.npy` holds the test fold of each contract.
+
+**Edge boards (Jetson Orin Nano, Raspberry Pi 5):** `edge_gateway.py <name> <workers>` runs on the board in `~/edgebench` with Python 3.10 and `edge_requirements.txt`.
+1. Copy `edge_gateway.py`, `cfg.py`, `common.py`, `jobs.json`, `results/gnn.pt`, and `ledger/AuditLog.json` to the folder. `jobs.json` is a list of `[row, source]` pairs for the 160 contracts drawn in `gateway.py`: `np.random.default_rng(1).choice(2217, 160, replace=False)`.
+2. Put the official Linux x86-64 compilers at `solc/<version>/solc.bin`. Next to each, add an executable `solc.exe` shell script that calls it through `qemu-x86_64` (QEMU user mode; 6.2 on the Jetson, 10.0 on the Pi). Version 0.7.6 is dynamically linked and did not run on either board.
+3. Start the ledger on the validator host and open `ssh -R 8550:127.0.0.1:8550 <board>`.
+
+Results are in `results/edge/`. Power is recorded only on the Jetson.
