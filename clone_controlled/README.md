@@ -6,6 +6,8 @@ Code, clone clusters, fold assignments, out-of-fold predictions, and measurement
 - `SC_4label.csv`: https://www.kaggle.com/datasets/tranduongminhdai/smart-contract-vulnerability-datset
 - `smartbugs-wild.zip`: archive of https://github.com/smartbugs/smartbugs-wild (master)
 - `curated.zip`: archive of https://github.com/smartbugs/smartbugs-curated (main)
+- `cgt/source/` and `cgt/consolidated.csv`: Consolidated Ground Truth, https://github.com/gsalzer/cgt
+- `smartbugs_results_wild.json`: tool outputs from https://github.com/smartbugs/smartbugs-results, prepared by `static_tools.py`
 
 **Environment:** Windows 11, Python 3.11, PyTorch 2.6 (CUDA), torch-geometric 2.7, scikit-learn 1.8, slither-analyzer 0.10.0, web3 6.20, psutil. The ledger test also needs Hyperledger Besu 26.12.1 and a Java 25 runtime unpacked in `ledger/bin/`.
 
@@ -15,8 +17,9 @@ Code, clone clusters, fold assignments, out-of-fold predictions, and measurement
 3. `keyword_rule.py`
 4. `train.py <random|randomclean|disjoint> <seed> <models>`, e.g. `train.py disjoint 0 lr,cnn:sup,gnn:sup,hyb:sup`
 5. `external.py`
-6. `ledger/net.py gen`, `ledger/net.py start 4`, `ledger/bench.py besu 60` (also `purechain` and `purechain_besu`), `export_gnn.py`, `gateway.py 160`, `ledger/net.py stop`
-7. `analyze.py`
+6. Second round: `cfg2.py`, `ablate.py`, `cgt.py`, `robust.py`, `robust_eval.py`, `static_tools.py`, `coverage.py`, `transformer.py`, `transformer_win.py`, `llm.py`, `diagnostics.py`. The docstring at the top of each file gives its arguments. `llm.py` needs a local Ollama server with `qwen2.5-coder:7b`.
+7. `ledger/net.py gen`, `ledger/net.py start 4`, `ledger/bench.py besu 60` (also `purechain` and `purechain_besu`), `export_gnn.py`, `gateway.py 160` (run five times, copying `results/gateway.json` to `results/gateway_r1.json` to `_r5.json`), `ledger/net.py stop`
+8. `analyze.py`, then `tables.py`. They write `../numbers.tex` and `../numbers2.tex`, which hold every number in the paper.
 
 **Files:** `data/meta.npz` holds labels `y` and clone-cluster ids (`g7`, `g8`, `g9` for Jaccard 0.7, 0.8, 0.9) in CSV row order. `data/overlap.npz` holds the similarity of each SmartBugs-Wild contract to its closest labeled contract. `results/oof/<protocol>_<seed>_<model>.npy` holds class probabilities (RE, DE, OF, TP); `*_fold.npy` holds the test fold of each contract.
 
@@ -26,3 +29,7 @@ Code, clone clusters, fold assignments, out-of-fold predictions, and measurement
 3. Start the ledger on the validator host and open `ssh -R 8550:127.0.0.1:8550 <board>`.
 
 Results are in `results/edge/`. Power is recorded only on the Jetson.
+
+**Ledgers on two boards:** `ledger/dist_*` and `ledger/fabric/` deploy Besu and Hyperledger Fabric 3.1.6. Addresses are written as `JETSON_IP` and `PI_IP`; replace them with your own. The shell scripts read `boards.env`, which must set `O` (ssh options), `JE` and `PI` (`user@host` of the boards), `EX` (this folder), and `PY` (Python). Keys are generated locally and are not in the repository.
+
+**More result files:** `results/llm_*.jsonl` (LLM answers), `results/cgt*.json` (independent labels, transfer and native training), `results/robust*.json` (evasion), `results/dist_*.json` and `results/fabric.json` (ledger load and failures), `results/edge/out_<board>_r<n>_<workers>.json` (five repeats). A `4k` in a name means 4,096 input tokens. `codebertwin` is CodeBERT over up to eight windows. GraphCodeBERT was given tokens only, without data-flow input.

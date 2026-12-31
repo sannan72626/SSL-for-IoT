@@ -1,0 +1,29 @@
+{
+ "files": 1735,
+ "clusters": 1211,
+ "counts": {
+  "RE": {
+   "pos": 102,
+   "neg": 1256,
+   "conflicting": 149
+  },
+  "OF": {
+   "pos": 662,
+   "neg": 286,
+   "conflicting": 0
+  },
+  "UC": {
+   "pos": 288,
+   "neg": 1260,
+   "conflicting": 18
+  }
+ },
+ "cgt_files_with_sc4_clone": 213,
+ "sc4_removed": 832,
+ "sc4_RE_label_vs_cgt": {
+  "sc4_RE_cgt_pos": 40,
+  "sc4_RE_cgt_neg": 62,
+  "sc4_other_cgt_pos": 0,
+  "sc4_other_cgt_neg": 24
+ }
+}

@@ -26,13 +26,14 @@ def worker(core, q, out, addr, ready, go):
             except Exception: time.sleep(.02)
         t4 = time.perf_counter(); out.put((bool(ok), d == 255, t1 - t0, t2 - t1, t3 - t2, t4 - t3, t4 - t0, os.getpid(), resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, i, p.tolist()))
 class Monitor(threading.Thread):                          # board power (Jetson only) and temperature, 1 Hz
-    def __init__(s): super().__init__(daemon=True); s.P, s.T, s.go = [], [], True
+    def __init__(s): super().__init__(daemon=True); s.P, s.T, s.C, s.M, s.go = [], [], [], [], True
     def run(s):
         try: tp = subprocess.Popen(["tegrastats", "--interval", "1000"], stdout=subprocess.PIPE, text=True)
         except FileNotFoundError: tp = None
         while s.go:
             if tp: m = re.search(r"VDD_IN (\d+)mW", tp.stdout.readline()); m and s.P.append(int(m.group(1)) / 1e3)
             else: time.sleep(1)
+            import psutil; s.C.append(psutil.cpu_percent()); s.M.append(psutil.virtual_memory().used / 2**20)
             s.T.append(max(int(open(f"/sys/class/thermal/{z}/temp").read() or 0) / 1e3 for z in os.listdir("/sys/class/thermal") if z.startswith("thermal_zone") and _ok(z)))
         tp and tp.kill()
 def _ok(z):
@@ -48,7 +49,7 @@ if __name__ == "__main__":
     q, out, ready, go = mp.Queue(), mp.Queue(), mp.Semaphore(0), mp.Event(); P = [mp.Process(target=worker, args=(j, q, out, addr, ready, go)) for j in range(k)]; [p.start() for p in P]; [ready.acquire() for _ in P]
     [q.put(tuple(j)) for j in jobs]; [q.put(None) for _ in P]; M = Monitor(); M.start(); t = time.perf_counter(); go.set(); R = [out.get(timeout=300) for _ in jobs]; T = time.perf_counter() - t; M.go = False; [p.join() for p in P]; M.join()
     A = np.array([r[2:7] for r in R]); mem = {}; [mem.__setitem__(r[7], max(mem.get(r[7], 0), r[8])) for r in R]
-    res = dict(board=name, workers=k, n=len(R), cfg_ok=sum(r[0] for r in R), review=sum(r[1] for r in R), throughput_per_min=60 * len(R) / T, peak_worker_MB=max(mem.values()), rtt_ms=1e3 * float(np.median(rtt)), temp_max=max(M.T), temp_idle=float(np.median(M0.T)),
+    res = dict(board=name, workers=k, n=len(R), cfg_ok=sum(r[0] for r in R), review=sum(r[1] for r in R), throughput_per_min=60 * len(R) / T, peak_worker_MB=max(mem.values()), rtt_ms=1e3 * float(np.median(rtt)), temp_max=max(M.T), temp_idle=float(np.median(M0.T)), cpu_percent=float(np.mean(M.C[1:])), sys_mem_peak_MB=max(M.M), sys_mem_idle_MB=float(np.median(M0.M)), model_kB=os.path.getsize('gnn.pt') / 1e3,
         **{f"{s}_{m}": float(np.percentile(A[:, j], v)) for j, s in enumerate(("cfg", "infer", "sign", "commit", "total")) for m, v in (("median", 50), ("p95", 95))})
     if M.P: res.update(power_idle_W=float(np.mean(M0.P)), power_W=float(np.mean(M.P)), J_per_contract=float(np.mean(M.P)) * T / len(R), J_above_idle=(float(np.mean(M.P)) - float(np.mean(M0.P))) * T / len(R))
     print(json.dumps(res)); json.dump(dict(res, probs={r[9]: r[10] for r in R}), open(f"out_{name}_{k}.json", "w"))

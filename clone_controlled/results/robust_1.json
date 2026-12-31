@@ -1,0 +1,109 @@
+{
+ "n": 352,
+ "support": [
+  95,
+  60,
+  100,
+  97
+ ],
+ "keyword": {
+  "clean": {
+   "acc": 0.90625,
+   "changed": 0.0
+  },
+  "rename": {
+   "acc": 0.90625,
+   "changed": 0.0
+  },
+  "deadcall": {
+   "acc": 0.42613636363636365,
+   "changed": 0.53125,
+   "flipped_to_target": 0.7522123893805309
+  },
+  "deadtime": {
+   "acc": 0.6590909090909091,
+   "changed": 0.2556818181818182,
+   "flipped_to_target": 0.3686440677966102
+  },
+  "deaddelegate": {
+   "acc": 0.17045454545454544,
+   "changed": 0.8352272727272727,
+   "flipped_to_target": 1.0
+  }
+ },
+ "cnn": {
+  "clean": {
+   "acc": 0.7017045454545454,
+   "changed": 0.0
+  },
+  "rename": {
+   "acc": 0.6875,
+   "changed": 0.08238636363636363
+  },
+  "deadcall": {
+   "acc": 0.6647727272727273,
+   "changed": 0.048295454545454544,
+   "flipped_to_target": 0.08484848484848485
+  },
+  "deadtime": {
+   "acc": 0.6221590909090909,
+   "changed": 0.09943181818181818,
+   "flipped_to_target": 0.15135135135135136
+  },
+  "deaddelegate": {
+   "acc": 0.7017045454545454,
+   "changed": 0.008522727272727272,
+   "flipped_to_target": 0.004739336492890996
+  }
+ },
+ "gnn": {
+  "clean": {
+   "acc": 0.9232954545454546,
+   "changed": 0.0
+  },
+  "rename": {
+   "acc": 0.9232954545454546,
+   "changed": 0.0
+  },
+  "deadcall": {
+   "acc": 0.5255681818181818,
+   "changed": 0.4630681818181818,
+   "flipped_to_target": 0.6086956521739131
+  },
+  "deadtime": {
+   "acc": 0.3721590909090909,
+   "changed": 0.6306818181818182,
+   "flipped_to_target": 0.8491379310344828
+  },
+  "deaddelegate": {
+   "acc": 0.9204545454545454,
+   "changed": 0.03125,
+   "flipped_to_target": 0.02127659574468085
+  }
+ },
+ "hyb": {
+  "clean": {
+   "acc": 0.9346590909090909,
+   "changed": 0.0
+  },
+  "rename": {
+   "acc": 0.9375,
+   "changed": 0.002840909090909091
+  },
+  "deadcall": {
+   "acc": 0.5994318181818182,
+   "changed": 0.38636363636363635,
+   "flipped_to_target": 0.5
+  },
+  "deadtime": {
+   "acc": 0.3125,
+   "changed": 0.6931818181818182,
+   "flipped_to_target": 0.9446808510638298
+  },
+  "deaddelegate": {
+   "acc": 0.9176136363636364,
+   "changed": 0.019886363636363636,
+   "flipped_to_target": 0.013986013986013986
+  }
+ }
+}

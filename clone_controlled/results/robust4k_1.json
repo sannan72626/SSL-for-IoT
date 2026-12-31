@@ -1,0 +1,59 @@
+{
+ "n": 352,
+ "support": [
+  95,
+  60,
+  100,
+  97
+ ],
+ "keyword": {
+  "clean": {
+   "acc": 0.90625,
+   "changed": 0.0
+  },
+  "rename": {
+   "acc": 0.90625,
+   "changed": 0.0
+  },
+  "deadcall": {
+   "acc": 0.42613636363636365,
+   "changed": 0.53125,
+   "flipped_to_target": 0.7522123893805309
+  },
+  "deadtime": {
+   "acc": 0.6590909090909091,
+   "changed": 0.2556818181818182,
+   "flipped_to_target": 0.3686440677966102
+  },
+  "deaddelegate": {
+   "acc": 0.17045454545454544,
+   "changed": 0.8352272727272727,
+   "flipped_to_target": 1.0
+  }
+ },
+ "cnn": {
+  "clean": {
+   "acc": 0.9573863636363636,
+   "changed": 0.0
+  },
+  "rename": {
+   "acc": 0.9545454545454546,
+   "changed": 0.008522727272727272
+  },
+  "deadcall": {
+   "acc": 0.6903409090909091,
+   "changed": 0.29261363636363635,
+   "flipped_to_target": 0.39094650205761317
+  },
+  "deadtime": {
+   "acc": 0.3039772727272727,
+   "changed": 0.6846590909090909,
+   "flipped_to_target": 0.9469387755102041
+  },
+  "deaddelegate": {
+   "acc": 0.9488636363636364,
+   "changed": 0.017045454545454544,
+   "flipped_to_target": 0.014234875444839857
+  }
+ }
+}

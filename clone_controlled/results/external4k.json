@@ -1,0 +1,78 @@
+{
+ "n": {
+  "RE": 31,
+  "OF": 15,
+  "TP": 5,
+  "unchecked": 52
+ },
+ "compiled": 142,
+ "labeled_removed_as_clones": 25,
+ "curated_with_clone": 42,
+ "models": {
+  "Keyword rule": {
+   "recall_RE": [
+    1.0,
+    0.0
+   ],
+   "recall_OF": [
+    0.933,
+    0.0
+   ],
+   "recall_TP": [
+    1.0,
+    0.0
+   ],
+   "unchecked_call_predicted_RE": [
+    0.885,
+    0.0
+   ]
+  },
+  "Slither": {
+   "recall_RE": [
+    1.0,
+    0.0
+   ],
+   "recall_OF": [
+    0.0,
+    0.0
+   ],
+   "recall_TP": [
+    1.0,
+    0.0
+   ],
+   "unchecked_call_predicted_RE": [
+    0.25,
+    0.0
+   ]
+  },
+  "cnn": {
+   "recall_RE": [
+    0.989,
+    0.015
+   ],
+   "recall_OF": [
+    1.0,
+    0.0
+   ],
+   "recall_TP": [
+    0.8,
+    0.0
+   ],
+   "unchecked_call_predicted_RE": [
+    0.872,
+    0.048
+   ]
+  }
+ },
+ "inference": {
+  "cnn": {
+   "gpu_ms": 1.1743002105504274,
+   "params": 1576708,
+   "cpu_ms": 14.36539995484054
+  }
+ },
+ "cfg_seconds": {
+  "median": 0.293298602104187,
+  "p95": 1.7971843600273116
+ }
+}

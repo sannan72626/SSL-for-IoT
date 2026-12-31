@@ -1,0 +1,86 @@
+{
+ "4": {
+  "sent": 250,
+  "committed": 250,
+  "verified": 250,
+  "events_s": [
+   26.8,
+   62.3,
+   83.1
+  ],
+  "all_up": {
+   "n": 54,
+   "median": 0.841499924659729,
+   "p95": 0.9228000402450561,
+   "max": 4.934000015258789,
+   "commits_from_1s_after_start": 50,
+   "first_commit_s": 1.9
+  },
+  "f_down": {
+   "n": 71,
+   "median": 1.940999984741211,
+   "p95": 5.014999985694885,
+   "max": 56.80800008773804,
+   "commits_from_1s_after_start": 70,
+   "first_commit_s": 4.1
+  },
+  "f_plus_1_down": {
+   "n": 42,
+   "median": 45.199999928474426,
+   "p95": 54.31930010318756,
+   "max": 55.331000089645386,
+   "commits_from_1s_after_start": 0,
+   "first_commit_s": null
+  },
+  "after_restart": {
+   "n": 83,
+   "median": 13.592000007629395,
+   "p95": 31.780299997329706,
+   "max": 33.805999994277954,
+   "commits_from_1s_after_start": 124,
+   "first_commit_s": 34.0
+  }
+ },
+ "7": {
+  "sent": 250,
+  "committed": 250,
+  "verified": 250,
+  "events_s": [
+   26.9,
+   62.6,
+   83.5
+  ],
+  "all_up": {
+   "n": 54,
+   "median": 0.7800000905990601,
+   "p95": 0.8789999723434447,
+   "max": 4.954999923706055,
+   "commits_from_1s_after_start": 50,
+   "first_commit_s": 1.9
+  },
+  "f_down": {
+   "n": 72,
+   "median": 2.189500093460083,
+   "p95": 4.942649924755097,
+   "max": 88.40599989891052,
+   "commits_from_1s_after_start": 72,
+   "first_commit_s": 3.9
+  },
+  "f_plus_1_down": {
+   "n": 41,
+   "median": 77.56599998474121,
+   "p95": 86.44099998474121,
+   "max": 87.42399978637695,
+   "commits_from_1s_after_start": 0,
+   "first_commit_s": null
+  },
+  "after_restart": {
+   "n": 83,
+   "median": 46.91499996185303,
+   "p95": 65.18500010967254,
+   "max": 67.20199990272522,
+   "commits_from_1s_after_start": 0,
+   "first_commit_s": null
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "load": [
+  {
+   "committed": 1200,
+   "committed_tps": 92.51239883355773,
+   "err": "",
+   "errors": 0,
+   "latency_s": {
+    "n": 1200,
+    "Median": 0.80537364,
+    "P95": 1.315029644,
+    "Max": 1.415146684
+   },
+   "offered": 100,
+   "sent": 1200,
+   "submitted_per_s": 100.08297197808469
+  },
+  {
+   "committed": 2400,
+   "committed_tps": 182.018507471349,
+   "err": "",
+   "errors": 0,
+   "latency_s": {
+    "n": 2400,
+    "Median": 0.978915665,
+    "P95": 1.532256318,
+    "Max": 1.635299474
+   },
+   "offered": 200,
+   "sent": 2400,
+   "submitted_per_s": 200.07316694055058
+  },
+  {
+   "committed": 4800,
+   "committed_tps": 362.531960306866,
+   "err": "",
+   "errors": 0,
+   "latency_s": {
+    "n": 4800,
+    "Median": 1.721016052,
+    "P95": 2.542924885,
+    "Max": 2.7354774280000003
+   },
+   "offered": 400,
+   "sent": 4800,
+   "submitted_per_s": 400.076551780968
+  },
+  {
+   "committed": 9330,
+   "committed_tps": 478.2841170061438,
+   "err": "submit error: rpc error: code = Unavailable desc = insufficient number of orderers could successfully process transaction to satisfy quorum requirement\nDetails:\n  - Address: JETSON_IP:7070\n    MspId: OrdererMSP\n    Message: rpc error: code = ResourceExhausted desc = too many broadcast preauth streams, exceeding concurrency limit (64)\n  - Address: JETSON_IP:7050\n    MspId: OrdererMSP\n    Message: rpc error: code = ResourceExhausted desc = too many broadcast preauth streams, exceeding concurrency limit (64)",
+   "errors": 270,
+   "latency_s": {
+    "n": 9330,
+    "Median": 5.876210053,
+    "P95": 8.440746187,
+    "Max": 12.454141171
+   },
+   "offered": 800,
+   "sent": 9600,
+   "submitted_per_s": 716.9150912240284
+  }
+ ],
+ "tamper_detected": true,
+ "verify_s": {
+  "n": 60,
+  "Median": 0.003979304,
+  "P95": 0.004770332,
+  "Max": 0.005405837
+ },
+ "write_s": {
+  "n": 60,
+  "Median": 0.798510638,
+  "P95": 1.021241989,
+  "Max": 1.066906671
+ }
+}

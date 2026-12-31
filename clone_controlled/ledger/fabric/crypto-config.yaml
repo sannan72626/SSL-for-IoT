@@ -1,0 +1,17 @@
+OrdererOrgs:
+  - Name: Orderer
+    Domain: ord.test
+    EnableNodeOUs: true
+    Specs:
+      - {Hostname: o0, SANS: [JETSON_IP, 127.0.0.1]}
+      - {Hostname: o1, SANS: [PI_IP, 127.0.0.1]}
+      - {Hostname: o2, SANS: [JETSON_IP, 127.0.0.1]}
+      - {Hostname: o3, SANS: [PI_IP, 127.0.0.1]}
+PeerOrgs:
+  - Name: Org1
+    Domain: org1.test
+    EnableNodeOUs: true
+    Specs:
+      - {Hostname: p0, SANS: [JETSON_IP, 127.0.0.1]}
+      - {Hostname: p1, SANS: [PI_IP, 127.0.0.1]}
+    Users: {Count: 1}

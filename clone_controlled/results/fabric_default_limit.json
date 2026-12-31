@@ -1,0 +1,62 @@
+{
+ "load": [
+  {
+   "committed": 1200,
+   "committed_tps": 94.12343864748593,
+   "err": "",
+   "errors": 0,
+   "latency_s": {
+    "n": 1200,
+    "Median": 0.779942743,
+    "P95": 1.2712948929999999,
+    "Max": 1.362477561
+   },
+   "offered": 100,
+   "sent": 1200,
+   "submitted_per_s": 100.07460717080224
+  },
+  {
+   "committed": 2400,
+   "committed_tps": 184.5514775618838,
+   "err": "",
+   "errors": 0,
+   "latency_s": {
+    "n": 2400,
+    "Median": 0.957925707,
+    "P95": 1.487902522,
+    "Max": 1.5633727240000002
+   },
+   "offered": 200,
+   "sent": 2400,
+   "submitted_per_s": 200.07469223423558
+  },
+  {
+   "committed": 3749,
+   "committed_tps": 286.2172326602238,
+   "err": "submit error: rpc error: code = Unknown desc = too many requests for /gateway.Gateway, exceeding concurrency limit (500)",
+   "errors": 1051,
+   "latency_s": {
+    "n": 3749,
+    "Median": 1.08708125,
+    "P95": 1.844979533,
+    "Max": 1.968726863
+   },
+   "offered": 400,
+   "sent": 4800,
+   "submitted_per_s": 400.0818129633139
+  }
+ ],
+ "tamper_detected": true,
+ "verify_s": {
+  "n": 60,
+  "Median": 0.003999562,
+  "P95": 0.004505782,
+  "Max": 0.004971363
+ },
+ "write_s": {
+  "n": 60,
+  "Median": 0.755513762,
+  "P95": 1.01463011,
+  "Max": 1.02347873
+ }
+}

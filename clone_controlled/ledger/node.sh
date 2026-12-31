@@ -1,0 +1,4 @@
+#!/bin/bash
+# node.sh start N i ip | stop i   (run in ~/edgebench)
+cd ~/edgebench; if [ "$1" = stop ]; then kill -9 $(cat dist/v$2.pid) 2>/dev/null; exit 0; fi
+D=dist/n$2/v$3; nohup besu/jre/bin/java -Xmx384m -XX:+UseSerialGC --enable-native-access=ALL-UNNAMED -cp 'besu/besu-26.12.1/lib/*' org.hyperledger.besu.Besu --data-path=$D --node-private-key-file=$D/key --genesis-file=dist/n$2/genesis.json --rpc-http-enabled --rpc-http-host=127.0.0.1 --rpc-http-port=$((8650+$3)) --rpc-http-api=ETH,NET,QBFT,TXPOOL,WEB3 --rpc-http-max-batch-size=2000 --p2p-host=$4 --p2p-interface=$4 --p2p-port=$((30410+$3)) --discovery-enabled=false --min-gas-price=0 --tx-pool=sequenced --tx-pool-max-size=20000 --tx-pool-limit-by-account-percentage=1 --sync-mode=FULL --data-storage-format=FOREST > dist/v$3.log 2>&1 < /dev/null & echo $! > dist/v$3.pid

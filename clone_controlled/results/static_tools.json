@@ -1,0 +1,234 @@
+{
+ "matched": 1739,
+ "with_results": 1739,
+ "support": {
+  "RE": 959,
+  "DE": 61,
+  "OF": 465,
+  "TP": 254
+ },
+ "tools": {
+  "honeybadger": {
+   "analyzed": 762,
+   "flagged_two_or_more": 0,
+   "RE": {
+    "flagged": 3,
+    "precision": 0.3333333333333333,
+    "recall": 0.0010427528675703858
+   },
+   "DE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "OF": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "TP": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   }
+  },
+  "maian": {
+   "analyzed": 582,
+   "flagged_two_or_more": 0,
+   "RE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "DE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "OF": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "TP": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   }
+  },
+  "manticore": {
+   "analyzed": 480,
+   "flagged_two_or_more": 0,
+   "RE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "DE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "OF": {
+    "flagged": 2,
+    "precision": 0.5,
+    "recall": 0.002150537634408602
+   },
+   "TP": {
+    "flagged": 7,
+    "precision": 0.0,
+    "recall": 0.0
+   }
+  },
+  "mythril": {
+   "analyzed": 1739,
+   "flagged_two_or_more": 237,
+   "RE": {
+    "flagged": 298,
+    "precision": 0.5369127516778524,
+    "recall": 0.16684045881126172
+   },
+   "DE": {
+    "flagged": 26,
+    "precision": 1.0,
+    "recall": 0.4262295081967213
+   },
+   "OF": {
+    "flagged": 657,
+    "precision": 0.3729071537290715,
+    "recall": 0.5268817204301075
+   },
+   "TP": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   }
+  },
+  "osiris": {
+   "analyzed": 1739,
+   "flagged_two_or_more": 62,
+   "RE": {
+    "flagged": 71,
+    "precision": 0.9859154929577465,
+    "recall": 0.072992700729927
+   },
+   "DE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "OF": {
+    "flagged": 749,
+    "precision": 0.17222963951935916,
+    "recall": 0.27741935483870966
+   },
+   "TP": {
+    "flagged": 44,
+    "precision": 0.20454545454545456,
+    "recall": 0.03543307086614173
+   }
+  },
+  "oyente": {
+   "analyzed": 1739,
+   "flagged_two_or_more": 75,
+   "RE": {
+    "flagged": 35,
+    "precision": 0.9142857142857143,
+    "recall": 0.03336809176225235
+   },
+   "DE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "OF": {
+    "flagged": 1415,
+    "precision": 0.2918727915194346,
+    "recall": 0.8881720430107527
+   },
+   "TP": {
+    "flagged": 48,
+    "precision": 0.2916666666666667,
+    "recall": 0.05511811023622047
+   }
+  },
+  "securify": {
+   "analyzed": 1739,
+   "flagged_two_or_more": 0,
+   "RE": {
+    "flagged": 104,
+    "precision": 0.6826923076923077,
+    "recall": 0.0740354535974974
+   },
+   "DE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "OF": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "TP": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   }
+  },
+  "slither": {
+   "analyzed": 1739,
+   "flagged_two_or_more": 118,
+   "RE": {
+    "flagged": 330,
+    "precision": 0.5303030303030303,
+    "recall": 0.18248175182481752
+   },
+   "DE": {
+    "flagged": 19,
+    "precision": 0.8947368421052632,
+    "recall": 0.2786885245901639
+   },
+   "OF": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "TP": {
+    "flagged": 182,
+    "precision": 1.0,
+    "recall": 0.7165354330708661
+   }
+  },
+  "smartcheck": {
+   "analyzed": 1739,
+   "flagged_two_or_more": 65,
+   "RE": {
+    "flagged": 190,
+    "precision": 0.9789473684210527,
+    "recall": 0.19395203336809178
+   },
+   "DE": {
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "OF": {
+    "flagged": 342,
+    "precision": 0.07894736842105263,
+    "recall": 0.05806451612903226
+   },
+   "TP": {
+    "flagged": 3,
+    "precision": 1.0,
+    "recall": 0.011811023622047244
+   }
+  }
+ },
+ "label_unsupported_by_any_tool": {
+  "RE": 0.64859228362878,
+  "DE": 0.3114754098360656,
+  "OF": 0.0989247311827957,
+  "TP": 0.2795275590551181
+ }
+}
