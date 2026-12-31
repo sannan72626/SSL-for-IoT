@@ -1,9 +1,9 @@
-"""bench.py besu|purechain : write/read latency; besu only: open-loop load + storage growth. -> ../results/ledger_<name>.json"""
+"""bench.py besu|purechain|purechain_besu : write/read latency; besu only: open-loop load + storage growth. -> ../results/ledger_<name>.json"""
 import sys, json, os, time, threading, warnings; warnings.filterwarnings("ignore")
 import numpy as np, requests
 from web3 import Web3; from web3.middleware import geth_poa_middleware as poa
 from eth_account import Account; from eth_account.messages import encode_defunct
-name = sys.argv[1]; URL = {"besu": "http://127.0.0.1:8550", "purechain": "https://purechainnode.com"}[name]
+name = sys.argv[1]; URL = {"besu": "http://127.0.0.1:8550", "purechain": "https://purechainnode.com", "purechain_besu": "http://54.151.126.112:28550"}[name]; POLL = .1 if name == "purechain_besu" else .02   # public limit: 20 requests/s
 w = Web3(Web3.HTTPProvider(URL, request_kwargs={"timeout": 20})); w.middleware_onion.inject(poa, layer=0); cid = w.eth.chain_id
 acc = Account.create(); art = json.load(open("AuditLog.json"))["contracts"]["AuditLog.sol:AuditLog"]; C = w.eth.contract(abi=art["abi"], bytecode=art["bin"])   # throwaway key, never stored
 def record(i):                                               # 182-byte record of Section III-F, synthetic hashes
@@ -13,7 +13,7 @@ def wait(h, lim=30):
     t = time.perf_counter()
     while time.perf_counter() - t < lim:
         try: return w.eth.get_transaction_receipt(h)
-        except Exception: time.sleep(.02)
+        except Exception: time.sleep(POLL)
     raise TimeoutError(h.hex())
 def send(tx): return w.eth.send_raw_transaction(Account.sign_transaction(tx, acc.key).rawTransaction)
 base = dict(chainId=cid, gasPrice=0)
@@ -23,9 +23,9 @@ q = lambda v: dict(n=len(v), median=float(np.median(v)), p95=float(np.percentile
 W, G, R, recs = [], [], [], []; n = 1; rng = np.random.default_rng(0)
 for i in range(int(sys.argv[2])):
     x = record(i); recs.append(x); t = time.perf_counter(); z = wait(send(tx(x, n))); W.append(time.perf_counter() - t); assert z.status == 1; G.append(z.gasUsed); n += 1; time.sleep(float(rng.uniform(0, .5)))
-for i, x in enumerate(recs): t = time.perf_counter(); assert c.functions.verify(i, x).call(); R.append(time.perf_counter() - t)
+for i, x in enumerate(recs): t = time.perf_counter(); assert c.functions.verify(i, x).call(); R.append(time.perf_counter() - t); time.sleep(POLL if POLL > .05 else 0)
 bad = bytearray(recs[0]); bad[40] ^= 1; assert not c.functions.verify(0, bytes(bad)).call()
-out = dict(client=w.client_version, date=time.strftime("%Y-%m-%d"), contract=r.contractAddress, record_bytes=len(recs[0]), write_s=q(W), verify_s=q(R), gas=q(G), tamper_detected=True, rtt_s=q([(lambda t: (w.eth.block_number, time.perf_counter() - t)[1])(time.perf_counter()) for _ in range(20)]))
+out = dict(client=w.client_version, date=time.strftime("%Y-%m-%d"), contract=r.contractAddress, record_bytes=len(recs[0]), write_s=q(W), verify_s=q(R), gas=q(G), tamper_detected=True, poll_s=POLL, rtt_s=q([(lambda t: (w.eth.block_number, time.perf_counter() - t, time.sleep(POLL if POLL > .05 else 0))[1])(time.perf_counter()) for _ in range(20)]))
 if name == "besu":
     size = lambda: sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk("netdata/n0") for f in fs)
     s0 = size(); n0 = n; out["load"] = []; S = requests.Session()

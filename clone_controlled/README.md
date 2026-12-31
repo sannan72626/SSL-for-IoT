@@ -15,7 +15,7 @@ Code, clone clusters, fold assignments, out-of-fold predictions, and measurement
 3. `keyword_rule.py`
 4. `train.py <random|randomclean|disjoint> <seed> <models>`, e.g. `train.py disjoint 0 lr,cnn:sup,gnn:sup,hyb:sup`
 5. `external.py`
-6. `ledger/net.py gen`, `ledger/net.py start 4`, `ledger/bench.py besu 60`, `export_gnn.py`, `gateway.py 160`, `ledger/net.py stop`
+6. `ledger/net.py gen`, `ledger/net.py start 4`, `ledger/bench.py besu 60` (also `purechain` and `purechain_besu`), `export_gnn.py`, `gateway.py 160`, `ledger/net.py stop`
 7. `analyze.py`
 
 **Files:** `data/meta.npz` holds labels `y` and clone-cluster ids (`g7`, `g8`, `g9` for Jaccard 0.7, 0.8, 0.9) in CSV row order. `data/overlap.npz` holds the similarity of each SmartBugs-Wild contract to its closest labeled contract. `results/oof/<protocol>_<seed>_<model>.npy` holds class probabilities (RE, DE, OF, TP); `*_fold.npy` holds the test fold of each contract.

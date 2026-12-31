@@ -63,7 +63,7 @@ for c_ in sub: mac("cmp" + word[c_], "%.1f" % (100 * sub[c_]["compiled"]))
 for c_ in sl: mac("sl" + c_ + "P", "%.1f" % (100 * sl[c_][0])); mac("sl" + c_ + "R", "%.1f" % (100 * sl[c_][1])); mac("sl" + c_ + "F", "%.1f" % (100 * sl[c_][2]))
 for m_, w in (("cnn", "Cnn"), ("gnn", "Gnn"), ("hyb", "Hyb")): i_ = ex["inference"][m_]; mac("lat" + w, "%.1f" % i_["cpu_ms"]); mac("par" + w, "%.2f" % (i_["params"] / 1e6))
 cu = pickle.load(open("data/cfg_unlabeled.pkl", "rb")); mac("Nucfg", f"{sum(chr(101)+chr(114)*2 not in r and len(r.get(chr(88), [])) > 0 for r in cu.values()):,}"); mac("NucfgTried", f"{len(cu):,}")
-for n_, f_ in (("lb", "besu"), ("lp", "purechain")):
+for n_, f_ in (("lb", "besu"), ("lp", "purechain"), ("lq", "purechain_besu")):
     q_ = json.load(open(f"results/ledger_{f_}.json")); mac(n_ + "Rtt", "%.0f" % (1e3 * q_["rtt_s"]["median"])); mac(n_ + "W", "%.2f" % q_["write_s"]["median"]); mac(n_ + "Wp", "%.2f" % q_["write_s"]["p95"]); mac(n_ + "V", "%.0f" % (1e3 * q_["verify_s"]["median"])); mac(n_ + "Gas", f"{q_['gas']['median']:,.0f}")
     if f_ == "besu": mac("lbStore", "%.1f" % (q_["storage_bytes_per_record"] / 1e3)); mac("lbStoreM", "%.1f" % (q_["storage_bytes_per_record"] / 1e3)); mac("lbMaxSub", "%.0f" % q_["load"][-1]["achieved_submit"]); mac("lbLoadRows", " ".join("%d & %.0f & %.0f & %.2f / %.2f\\\\" % (x["offered"], x["achieved_submit"], x["committed_tps"], x["latency_s"]["median"], x["latency_s"]["p95"]) for x in q_["load"]))
 gw = json.load(open("results/gateway.json")); rows = []
