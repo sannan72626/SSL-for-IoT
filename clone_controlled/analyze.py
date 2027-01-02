@@ -30,6 +30,8 @@ D(("disjoint", "abl-cnn4k"), ("disjoint", "cnn-sup"))
 for c in ("cnn4k", "lrfull"): D(("disjoint", "abl-" + c), ("randomclean", "abl-" + c)); D(("disjoint", "abl-" + c), ("kw", "kw"))
 for c in ("codebert", "codebertwin", "graphcodebert"): D(("disjoint", c), ("kw", "kw")); D(("disjoint", c), ("disjoint", "gnn-sup")); D(("disjoint", c), ("randomclean", c))
 for c in ("hyb-pl", "hyb-mt", "hyb-mt+pl"): D(("disjoint", c), ("disjoint", "hyb-sup"))
+P_ = "abl-phyb4k"; D(("disjoint", P_), ("kw", "kw")); D(("disjoint", P_), ("disjoint", "gnn-sup")); D(("disjoint", P_), ("disjoint", "abl-hyb4k")); D(("disjoint", P_), ("disjoint", "abl-cnn4k")); D(("disjoint", P_), ("randomclean", P_)); D(("disjoint", "abl-hyb4k"), ("randomclean", "abl-hyb4k")); D(("disjoint", "codebertwin"), ("disjoint", "codebert")); D(("disjoint", "abl-hyb4k"), ("disjoint", "hyb-sup"))
+for c in ("abl-hyb4k", "abl-pcnn4k", "abl-pgnn"): D(("disjoint", c), ("disjoint", P_))
 # selective triage on out-of-fold hybrid scores
 H = R[("disjoint", "hyb-sup")]; tri = []
 for t in (0, .5, .7, .8, .9, .95, .99):
@@ -51,7 +53,7 @@ z = np.array([[((P.max(1) < u).mean(), (P.argmax(1) == y)[P.max(1) >= u].mean())
 a.plot(z[:, 0], z[:, 1], color="#1f5fa8", lw=1.6); a.set_xlabel("Contracts routed to manual review (%)"); a.set_ylabel("Label agreement on\nauto-triaged contracts (%)"); a.grid(lw=.3); a.spines[["top", "right"]].set_visible(False); f.tight_layout(); f.savefig("../figures/fig_triage.pdf"); f.savefig("results/fig_triage.png", dpi=200)
 # LaTeX macros
 ex = json.load(open("results/external.json")); au = json.load(open("results/dataset_audit.json")); L = []
-word = dict(lr="Lr", **{"cnn-sup": "Cnn", "gnn-sup": "Gnn", "hyb-sup": "Hyb", "hyb-pl": "HybPl", "hyb-mt": "HybMt", "hyb-mt+pl": "HybMtPl", "cnn-mt+pl": "CnnMtPl", "codebert": "Cb", "codebertwin": "CbW", "abl-lrfull": "LrFk", "abl-hyb4k": "HybFk", "graphcodebert": "Gcb", "abl-gnn-noedge": "AbNoE", "abl-gnn-nosem": "AbNoS", "abl-gnn-type": "AbTy", "abl-gnn-L": "AbL", "abl-gnn-LS": "AbLS", "abl-gnn-LSC": "AbLSC", "abl-bag": "AbBag", "abl-cnn4k": "CnnFk"}); pw = dict(random="R", randomclean="C", disjoint="D")
+word = dict(lr="Lr", **{"cnn-sup": "Cnn", "gnn-sup": "Gnn", "hyb-sup": "Hyb", "hyb-pl": "HybPl", "hyb-mt": "HybMt", "hyb-mt+pl": "HybMtPl", "cnn-mt+pl": "CnnMtPl", "codebert": "Cb", "codebertwin": "CbW", "abl-lrfull": "LrFk", "abl-hyb4k": "HybFk", "abl-phyb4k": "Prop", "abl-pcnn4k": "PCnnFk", "abl-pgnn": "PGnn", "graphcodebert": "Gcb", "abl-gnn-noedge": "AbNoE", "abl-gnn-nosem": "AbNoS", "abl-gnn-type": "AbTy", "abl-gnn-L": "AbL", "abl-gnn-LS": "AbLS", "abl-gnn-LSC": "AbLSC", "abl-bag": "AbBag", "abl-cnn4k": "CnnFk"}); pw = dict(random="R", randomclean="C", disjoint="D")
 def mac(n, v): L.append(r"\newcommand{\%s}{%s}" % (n, v))
 for (p, c) in R:
     if c not in word: continue
@@ -76,8 +78,8 @@ rows = []
 def edge(b):
     o = []
     for i, k in enumerate((1, 2, 4)):
-        q = [json.load(open(f))[i] for f in sorted(glob.glob("results/gateway_r[0-9].json"))] if b == "ws" else [json.load(open(f)) for f in sorted(glob.glob(f"results/edge/out_{b}_r[0-9]_{k}.json"))]
-        if not q: q = [json.load(open(f"results/edge/out_{b}_{k}.json"))]
+        q = [json.load(open(f))[i] for f in sorted(glob.glob("results/gwfull_[0-9].json"))] if b == "ws" else [json.load(open(f)) for f in sorted(glob.glob(f"results/edge/full_{b}_r[0-9]_{k}.json"))]
+        if not q: q = [json.load(open("results/gateway_r1.json"))[i] if b == "ws" else json.load(open(f"results/edge/out_{b}_r1_{k}.json"))]; print("OLD MODEL USED for", b, k)
         d = {a: float(np.mean([x[a] for x in q])) if isinstance(q[0][a], float) else q[0][a] for a in q[0]}; d["reps"] = len(q); d["tput_sd"] = float(np.std([x["throughput_per_min"] for x in q], ddof=1)) if len(q) > 1 else 0; d["temp_max"] = max(x.get("temp_max", 0) for x in q); o.append(d)
     return o
 gw = edge("ws")

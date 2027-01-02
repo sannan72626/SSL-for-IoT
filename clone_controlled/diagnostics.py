@@ -9,7 +9,8 @@ L = lambda s, m: np.load(f"results/oof/disjoint_{s}_{m}.npy").astype(float)
 def ece(P, y, b=15):
     c, a = P.max(1), P.argmax(1) == y; e = np.linspace(0, 1, b + 1); q = np.clip(np.digitize(c, e[1:-1]), 0, b - 1); return float(sum((q == i).mean() * abs(c[q == i].mean() - a[q == i].mean()) for i in range(b) if (q == i).any()))
 def temp(P, y): l = np.log(np.clip(P, 1e-7, 1)); f = lambda t: -np.log(np.clip((lambda e: e / e.sum(1, keepdims=True))(np.exp(l / t))[np.arange(len(y)), y], 1e-12, 1)).mean(); return minimize_scalar(f, bounds=(.2, 10), method="bounded").x
-for m in ("cnn-sup", "gnn-sup", "hyb-sup", "abl-cnn4k", "abl-hyb4k"):
+for m in ("cnn-sup", "gnn-sup", "hyb-sup", "abl-cnn4k", "abl-hyb4k", "abl-phyb4k"):
+    if not __import__("os").path.exists(f"results/oof/disjoint_2_{m}.npy"): print("missing", m); continue
     r = []
     for s in range(3):
         P = L(s, m); f = np.load(f"results/oof/disjoint_{s}_fold.npy"); p, rc, f1, _ = prf(y, P.argmax(1), labels=range(4), zero_division=0); Q = P.copy()

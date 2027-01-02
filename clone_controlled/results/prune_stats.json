@@ -1,0 +1,18 @@
+{
+ "labeled": {
+  "total": 2217,
+  "pruned": 880,
+  "broken": 0,
+  "fixed": 0,
+  "node_reduction_median": 0.09090909090909094,
+  "definitions": 4465
+ },
+ "cgt": {
+  "total": 1735,
+  "pruned": 342,
+  "broken": 0,
+  "fixed": 10,
+  "node_reduction_median": 0.08654249266335268,
+  "definitions": 2015
+ }
+}
